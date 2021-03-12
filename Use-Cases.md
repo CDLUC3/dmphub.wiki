@@ -4,11 +4,11 @@ Below are a few examples of some of the Use Case workflows we are using:
 
 The [FAIR Island project](https://fairisland.org/) will be using the [DMPTool](https://dmptool.org/) to allow researchers to create Data Management Plans. The DMPTool registers the DMP metadata once it has been approved. The DMPHub contacts EZID to register a new DMP ID (aka DOI) which then gets passed back to the DMPTool.
 
-![](docs/1_networked_dmp_workflows.png)
+![](https://github.com/CDLUC3/dmphub/blob/main/docs/1_networked_dmp_workflows.png)
 
 When the user updates their DMP within the DMPTool, the updated metadata is sent to the DMPHub.
 
-![](docs/2_networked_dmp_workflows.png)
+![](https://github.com/CDLUC3/dmphub/blob/main/docs/2_networked_dmp_workflows.png)
 
 Future development: The DMPHub can communicate with systems like the PID Graph (via EventData) to find new related identifiers for a DMP. It could then update the original creator of the DMP (in this case, the DMPTool)
-![](docs/3_networked_dmp_workflows.png)
+![](https://github.com/CDLUC3/dmphub/blob/main/docs/3_networked_dmp_workflows.png)
