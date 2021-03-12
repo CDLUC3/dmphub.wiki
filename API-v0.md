@@ -5,6 +5,8 @@ Every application/user that wishes to use the DMPHub API must have an account re
 - `provenances` this table is used to relate an entry in one of the DMP tables to the API Client. The `name` must match the one in the `api_clients` table.
 - `api_client_permissions` an entry for each type of permission the client is allowed to perform should be added here. See the enum on the ApiClientPermission model for a list of possible permissions.
 
+See the 'Security' section of the main README.md for details about adding these records.
+
 At some point in the near future we will be adding an Admin login that will include a UI page that allows you to perform these actions via the website.
 
 ### Authorization
@@ -48,7 +50,7 @@ curl -v http://localhost:3000/api/v0/data_management_plans
 
 Results are returned as a subset of the [JSON in the RDA Common Standard format](https://github.com/CDLUC3/dmphub/blob/master/spec/support/mocks/complete_common_standard.json). The response contains the DMP's title, DOI and other high level information that would be relevant in helping you identify records.
 
-Note that each DMP's JSON contains an "extension -> dmphub -> links" array which contains all of the available REST API calls for that DMP. You can use the 'get' link to retrieve the full metadata for that DMP (see below for an example of the full metadata record).
+Note that each DMP's JSON contains an "dmphub_links" array which contains all of the available REST API calls for that DMP. You can use the 'get' link to retrieve the full metadata for that DMP (see below for an example of the full metadata record).
 
 When there are multiple pages of results, you can use the "next" and "prev" links returned in the top level of the JSON response.
 
@@ -75,12 +77,16 @@ If successful it will return a list of your Data Management Plans and their prim
     {
       "dmp": {
         "schema":"https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/tree/master/examples/JSON/JSON-schema/1.0",
+        "extensions": [
+          { "name": "dmphub", "uri": "https://github.com/CDLUC3/dmphub-json-schema" },
+          { "name": "dmproadmap", "uri": "https://github.com/DMPRoadmap/api-json-schema" }
+        ],
         "title": "My sample DMP",
         "created": "2020-08-27T16:01:58:00Z",
         "modified": "2020-08-27T16:01:58:00Z",
         "dmp_id": {
           "type": "DOI",
-          "identifier": "https://doi.org/10.0000/AB12CD34"
+          "identifier": "https://doi.org/10.9999/ABCDEFG"
         },
         "contact": {
           "name": "Jane Doe",
@@ -92,17 +98,11 @@ If successful it will return a list of your Data Management Plans and their prim
             }
           }
         },
-        "extension": {
-          "dmphub": {
-            "links": [
-              {
-                "post": "http://localhost:3000/api/v0/data_management_plans/",
-                "get": "http://localhost:3000/api/v0/data_management_plans/doi:10.5072/FK2CZ39S49",
-                "put": "http://localhost:3000/api/v0/data_management_plans/doi:10.5072/FK2CZ39S49",
-                "delete": "http://localhost:3000/api/v0/data_management_plans/doi:10.5072/FK2CZ39S49"
-              }
-            ]
-          }
+        "dmphub_links": {
+          "get": "http://localhost:3001/api/v0/data_management_plans/doi:10.9999/ABCDEFG",
+          "post": "http://localhost:3001/api/v0/data_management_plans",
+          "put": "http://localhost:3001/api/v0/data_management_plans/doi:10.9999/ABCDEFG",
+          "delete": "http://localhost:3001/api/v0/data_management_plans/doi:10.9999/ABCDEFG"
         }
       }
     },
@@ -117,11 +117,14 @@ If successful it will return a list of your Data Management Plans and their prim
 
 The DMP is returned as [JSON in the RDA Common Standard format](https://github.com/CDLUC3/dmphub/blob/master/spec/support/mocks/complete_common_standard.json). Note that the example below contains a complete metadata record. The DMP you are retrieving may not contain all elements from the common standard. In situations where no data is available for a particular field, then it is omitted from the JSON. For example if your DMP's dataset has no distribution information, then the distribution portion of the record will not appear in the JSON response.
 
-
 See above for the appropriate HTTP headers to send along with your request (be sure to include the `doi:` prefix)
-`curl -v http://localhost:3000/api/v1/data_management_plans/doi:10.0000/AB12CD34`
+`curl -v http://localhost:3000/api/v1/data_management_plans/doi:10.9999/ABCDEFG`
+
+Note that the 'is_metadata_for' link in the 'dmproadmap_related_identifiers' section is the link back to the original system's DMP. For example if a researcher created a DMP in SystemA and SystemA in sent the metadata to the DMPHub, then the 'is_metadata_for' URL would point back to SystemA's page for the current version of the DMP.
 
 This will return a 404 not found if the DMP does not exist or if you are unauthorized to retrieve it.
+
+Example success message:
 ```javascript
 {
   "application": "dmphub",
@@ -129,7 +132,7 @@ This will return a 404 not found if the DMP does not exist or if you are unautho
   "code": 200,
   "time": "2020-09-28T22:44:19:00Z",
   "caller": "dmphub",
-  "source": "GET https://dmphub-stg.cdlib.org/api/v0/data_management_plans/10.0000/AB12CD34",
+  "source": "GET https://dmphub-stg.cdlib.org/api/v0/data_management_plans/10.9999/ABCDEFG",
   "page": 1,
   "per_page": 20,
   "total_items": 1,
@@ -137,6 +140,10 @@ This will return a 404 not found if the DMP does not exist or if you are unautho
     {
       "dmp": {
         "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/tree/master/examples/JSON/JSON-schema/1.0",
+        "extensions": [
+          { "name": "dmphub", "uri": "https://github.com/CDLUC3/dmphub-json-schema" },
+          { "name": "dmproadmap", "uri": "https://github.com/DMPRoadmap/api-json-schema" }
+        ],
         "title": "Sample DMP",
         "description": "An abstract for our sample data management plan.",
         "created": "2020-08-27T16:01:58:00Z",
@@ -299,25 +306,16 @@ This will return a 404 not found if the DMP does not exist or if you are unautho
             ]
           }
         ],
-        "extension": {
-          "dmphub": {
-            "related_identifiers": [
-              {
-                "type": "URL",
-                "identifier": "http://dmproadmap.site.org/api/v1/plans/12345",
-                "descriptor": "is_metadata_for"
-              }
-            ],
-            "links": [
-              {
-                "post": "http://localhost:3000/api/v0/data_management_plans/",
-                "get": "http://localhost:3000/api/v0/data_management_plans/doi:10.5072/FK2CZ39S49",
-                "put": "http://localhost:3000/api/v0/data_management_plans/doi:10.5072/FK2CZ39S49",
-                "delete": "http://localhost:3000/api/v0/data_management_plans/doi:10.5072/FK2CZ39S49"
-              }
-            ]
-          }
-        }
+        "dmphub_links": {
+          "get": "http://localhost:3001/api/v0/data_management_plans/doi:10.9999/ABCDEFG",
+          "post": "http://localhost:3001/api/v0/data_management_plans",
+          "put": "http://localhost:3001/api/v0/data_management_plans/doi:10.9999/ABCDEFG",
+          "delete": "http://localhost:3001/api/v0/data_management_plans/doi:10.9999/ABCDEFG"
+        },
+        "related_identifiers": [
+          { "type": "URL", "identifier": "https://www.example.org/project/1234/plan/123", "descriptor": "is_metadata_for" },
+          { "type": "URL", "identifier": "https://doi.org/10.0000/1234.ZZZ", "descriptor": "is_referenced_by" }
+        ]
       }
     }
   ]
