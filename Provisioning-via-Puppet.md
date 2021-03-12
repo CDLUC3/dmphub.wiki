@@ -1,6 +1,4 @@
-# Provisiong the DMPHub service via Puppet
-
-This is only applicable to the California Digital Library (CDL). If you are interested in managing your own installation via puppet, please contact us at uc3[at]ucop.edu.
+**This is only applicable to the California Digital Library (CDL). If you are interested in managing your own installation via puppet, please contact us at uc3[at]ucop.edu.**
 
 Increment the git tag on the project repo and push the new tag
 to the remote:
