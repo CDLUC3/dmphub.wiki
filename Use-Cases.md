@@ -1,5 +1,11 @@
 Below are a few examples of some of the Use Case workflows we are using:
 
+## Basic Use Cases
+
+The standard use case for the DMPHub system is to register/update a DMP and server up the DMP ID landing page.
+
+![](https://github.com/CDLUC3/dmphub/blob/main/docs/dmphubusecases.png)
+
 ## FAIR Island project 
 
 The [FAIR Island project](https://fairisland.org/) will be using the [DMPTool](https://dmptool.org/) to allow researchers to create Data Management Plans. The DMPTool registers the DMP metadata once it has been approved. The DMPHub contacts EZID to register a new DMP ID (aka DOI) which then gets passed back to the DMPTool.
