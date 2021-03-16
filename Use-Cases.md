@@ -4,7 +4,7 @@ Below are a few examples of some of the Use Case workflows we are using:
 
 The standard use case for the DMPHub system is to register/update a DMP and server up the DMP ID landing page.
 
-![](https://github.com/CDLUC3/dmphub/blob/main/docs/dmphubusecases.png)
+![](https://github.com/CDLUC3/dmphub/blob/main/docs/dmphubusecase.png)
 
 ## FAIR Island project 
 
