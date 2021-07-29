@@ -13,7 +13,6 @@ At some point in the near future we will be adding an Admin login that will incl
 
 ```shell
 curl -v -X POST http://localhost:3000/api/v0/authenticate
-  -H "Content-Type: application/json"
   -H "Accept: application/json"
   -d "grant_type=client_credentials&client_id=[my application uid]&client_secret=[my application secret]"
 ```
