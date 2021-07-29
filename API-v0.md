@@ -117,7 +117,7 @@ If successful it will return a list of your Data Management Plans and their prim
 The DMP is returned as [JSON in the RDA Common Standard format](https://github.com/CDLUC3/dmphub/blob/master/spec/support/mocks/complete_common_standard.json). Note that the example below contains a complete metadata record. The DMP you are retrieving may not contain all elements from the common standard. In situations where no data is available for a particular field, then it is omitted from the JSON. For example if your DMP's dataset has no distribution information, then the distribution portion of the record will not appear in the JSON response.
 
 See above for the appropriate HTTP headers to send along with your request (be sure to include the `doi:` prefix)
-`curl -v http://localhost:3000/api/v1/data_management_plans/doi:10.9999/ABCDEFG`
+`curl -v http://localhost:3000/api/v0/data_management_plans/doi:10.9999/ABCDEFG`
 
 Note that the 'is_metadata_for' link in the 'dmproadmap_related_identifiers' section is the link back to the original system's DMP. For example if a researcher created a DMP in SystemA and SystemA in sent the metadata to the DMPHub, then the 'is_metadata_for' URL would point back to SystemA's page for the current version of the DMP.
 
@@ -326,12 +326,12 @@ Example success message:
 You should send the DMP as [JSON in the RDA Common Standard format](https://github.com/CDLUC3/dmphub/blob/master/spec/support/mocks/complete_common_standard.json). See above for an example of the JSON.
 
 See above for the appropriate HTTP headers to send along with your request
-`curl -v http://localhost:3000/api/v1/data_management_plans/10.0000/AB12CD34`
+`curl -v http://localhost:3000/api/v0/data_management_plans/10.0000/AB12CD34`
 
 Note that you can create DMPs if you have permission to do so.
 
 ```shell
-curl -v -X POST http://localhost:3000/api/v1/data_management_plans
+curl -v -X POST http://localhost:3000/api/v0/data_management_plans
 ```
 
 If successful an HTTP 201 - 'Created' status will be returned along with the full RDA Common Standard JSON for the DMP. Note that the `dmp_id` attribute will contain the new DMP ID (DOI) for your DMP.
@@ -358,12 +358,12 @@ If there is an issue with the JSON format, or a required attribute is missing th
 You should send the full DMP as [JSON in the RDA Common Standard format](https://github.com/CDLUC3/dmphub/blob/master/spec/support/mocks/complete_common_standard.json). See above for an example of the JSON. Note that you should use the DMP ID (DOI) in the URL.
 
 See above for the appropriate HTTP headers to send along with your request
-`curl -v http://localhost:3000/api/v1/data_management_plans/10.0000/AB12CD34`
+`curl -v http://localhost:3000/api/v0/data_management_plans/10.0000/AB12CD34`
 
 Note that you can only update DMPs that you have created or have been given permission to edit.
 
 ```shell
-curl -v -X PUT http://localhost:3000/api/v1/data_management_plans/10.123/123ABC00
+curl -v -X PUT http://localhost:3000/api/v0/data_management_plans/10.123/123ABC00
 ```
 
 If successful an HTTP 200 - 'Success' status will be returned along with the full RDA Common Standard JSON for the DMP (See above for an example). Note that the `dmp_id` attribute will contain the new DMP ID (DOI) for your DMP.
@@ -390,12 +390,12 @@ If there is an issue with the JSON format, or a required attribute is missing th
 You should send the full DMP as [JSON in the RDA Common Standard format](https://github.com/CDLUC3/dmphub/blob/master/spec/support/mocks/complete_common_standard.json). See above for an example of the JSON. Note that you should use the DMP ID (DOI) in the URL.
 
 See above for the appropriate HTTP headers to send along with your request
-`curl -v http://localhost:3000/api/v1/data_management_plans/10.0000/AB12CD34`
+`curl -v http://localhost:3000/api/v0/data_management_plans/10.0000/AB12CD34`
 
 Note that you can only delete DMPs that you have created or have been given permission to edit.
 
 ```shell
-curl -v -X PUT http://localhost:3000/api/v1/data_management_plans/10.123/123ABC00
+curl -v -X PUT http://localhost:3000/api/v0/data_management_plans/10.123/123ABC00
 ```
 
 If successful an HTTP 200 - 'Success' status will be returned along with the full RDA Common Standard JSON for the DMP. Note that the `dmp_id` attribute will contain the new DMP ID (DOI) for your DMP.
